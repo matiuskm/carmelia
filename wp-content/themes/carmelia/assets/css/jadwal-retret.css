@@ -1,0 +1,138 @@
+/* ---------- Jadwal Retret ---------- */
+.jadwal-retret-header { margin-bottom: 28px; }
+.jadwal-retret-intro { color: var(--muted-foreground); max-width: 62ch; margin-top: 10px; }
+
+.jadwal-retret .filter-bar {
+	position: sticky;
+	top: 0;
+	z-index: 5;
+	background: var(--background);
+	padding: 14px 0;
+	margin-bottom: 8px;
+	border-bottom: 1px solid var(--border);
+}
+.jadwal-retret .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.jadwal-retret .filter-label {
+	font-size: .72rem;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--muted-foreground);
+	margin-right: 4px;
+}
+.jadwal-retret .chip {
+	appearance: none;
+	border: 1px solid var(--border);
+	background: var(--card);
+	color: var(--foreground);
+	font: inherit;
+	font-size: .88rem;
+	font-weight: 600;
+	padding: 7px 14px;
+	border-radius: 999px;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.jadwal-retret .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+.jadwal-retret .chip:hover { border-color: currentColor; }
+.jadwal-retret .chip.is-active { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+
+/* Each location gets a stable color from a small rotating set so it stays
+   readable across chips, badges and contact cards without hand-picking a
+   color per client-added term. */
+.jadwal-retret [data-loc]{ --loc-color: var(--primary); --loc-soft: var(--accent); }
+.jadwal-retret [data-loc="cikanyere"] { --loc-color: var(--primary); --loc-soft: var(--accent); }
+.jadwal-retret [data-loc="ngadireso"] { --loc-color: oklch(48% .085 195); --loc-soft: oklch(93% .035 195); }
+.jadwal-retret [data-loc="bandol"] { --loc-color: oklch(48% .1 300); --loc-soft: oklch(93% .04 300); }
+.jadwal-retret .chip[data-loc]:not([data-loc="all"]) { color: var(--loc-color); }
+.jadwal-retret .chip.is-active[data-loc]:not([data-loc="all"]) { background: var(--loc-color); border-color: var(--loc-color); color: var(--primary-foreground); }
+
+.jadwal-retret .month-group { margin-top: 34px; }
+.jadwal-retret .month-group:first-of-type { margin-top: 28px; }
+.jadwal-retret .month-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+.jadwal-retret .month-head h2 {
+	font-family: var(--font-serif);
+	font-weight: 700;
+	font-size: 1.6rem;
+	margin: 0;
+	color: var(--primary);
+}
+.jadwal-retret .month-head .rule { flex: 1; height: 1px; background: var(--border); }
+.jadwal-retret .month-head .count { font-size: .78rem; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+
+.jadwal-retret .retreat-list { display: flex; flex-direction: column; gap: 8px; }
+.jadwal-retret .retreat {
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 14px 16px;
+	display: grid;
+	grid-template-columns: 108px 1fr auto;
+	gap: 14px;
+	align-items: center;
+}
+.jadwal-retret .retreat-date {
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+	font-size: .92rem;
+	color: var(--foreground);
+	line-height: 1.25;
+}
+.jadwal-retret .retreat-date small {
+	display: block;
+	font-weight: 500;
+	font-size: .74rem;
+	color: var(--muted-foreground);
+	text-transform: uppercase;
+	letter-spacing: .03em;
+}
+.jadwal-retret .retreat-body { min-width: 0; }
+.jadwal-retret .retreat-title { font-weight: 700; font-size: 1rem; color: var(--foreground); margin: 0 0 3px; }
+.jadwal-retret .overlap-flag {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	margin-top: 6px;
+	font-size: .76rem;
+	font-weight: 600;
+	color: var(--gold-foreground);
+	background: var(--gold);
+	padding: 3px 9px;
+	border-radius: 999px;
+}
+.jadwal-retret .loc-tag {
+	justify-self: end;
+	font-size: .74rem;
+	font-weight: 700;
+	letter-spacing: .02em;
+	padding: 5px 11px;
+	border-radius: 999px;
+	white-space: nowrap;
+	background: var(--loc-soft);
+	color: var(--loc-color);
+}
+
+@media (max-width: 620px) {
+	.jadwal-retret .retreat { grid-template-columns: 1fr; }
+	.jadwal-retret .loc-tag { justify-self: start; }
+}
+
+.jadwal-retret .empty-state { text-align: center; color: var(--muted-foreground); padding: 48px 0; font-size: .95rem; display: none; }
+.jadwal-retret .empty-state.is-visible { display: block; }
+
+.jadwal-retret-contact { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--border); }
+.jadwal-retret-contact .contact-head { font-family: var(--font-serif); font-weight: 700; font-size: 1.4rem; margin: 0 0 4px; color: var(--foreground); }
+.jadwal-retret-contact .contact-lede { font-size: .88rem; color: var(--muted-foreground); margin: 0 0 18px; }
+.jadwal-retret-contact .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.jadwal-retret-contact .contact-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+.jadwal-retret-contact .contact-card-loc { display: inline-flex; align-items: center; gap: 7px; font-size: .78rem; font-weight: 700; letter-spacing: .02em; margin-bottom: 10px; color: var(--loc-color); }
+.jadwal-retret-contact .contact-card-loc .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.jadwal-retret-contact .contact-card dl { margin: 0; font-size: .86rem; }
+.jadwal-retret-contact .contact-card dt { color: var(--muted-foreground); font-size: .74rem; text-transform: uppercase; letter-spacing: .03em; margin-top: 8px; }
+.jadwal-retret-contact .contact-card dt:first-child { margin-top: 0; }
+.jadwal-retret-contact .contact-card dd { margin: 1px 0 0; color: var(--foreground); font-weight: 600; }
+.jadwal-retret-contact .contact-card dd a { color: inherit; text-decoration: none; }
+.jadwal-retret-contact .contact-card dd a:hover { text-decoration: underline; }

@@ -1,0 +1,9 @@
+# Kredensial & salt: jangan pernah di-commit
+wp-config.php
+# Arsip besar, bukan source
+Archive.zip
+# Log, cache, dan upload (konten, bukan kode)
+wp-content/debug.log
+wp-content/uploads/
+wp-content/upgrade/
+.DS_Store
