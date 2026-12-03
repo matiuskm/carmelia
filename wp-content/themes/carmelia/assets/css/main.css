@@ -544,3 +544,16 @@ h1, h2, h3, h4, h5, h6 {
 	.footer-inner { grid-template-columns: 1fr; }
 	.article-card-featured { grid-template-columns: 1fr; }
 }
+
+/* Popup beranda */
+.carmelia-popup {
+	padding: 0; border: 0; border-radius: 1rem; overflow: hidden;
+	max-width: min(92vw, 520px); background: var(--card);
+	box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+}
+.carmelia-popup::backdrop { background: rgba(0, 0, 0, .6); }
+.carmelia-popup img { display: block; width: 100%; height: auto; max-height: 85vh; object-fit: contain; }
+.carmelia-popup-close {
+	position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; border-radius: 50%;
+	background: rgba(0, 0, 0, .55); color: #fff; font-size: 22px; line-height: 1; cursor: pointer;
+}

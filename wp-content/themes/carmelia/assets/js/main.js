@@ -36,6 +36,26 @@
 		} );
 	} );
 
+	// Popup beranda: klik di luar kotak (backdrop) atau tombol X menutup; Esc sudah bawaan <dialog>.
+	var popup = document.querySelector( '.carmelia-popup' );
+	if ( popup && popup.showModal ) {
+		popup.addEventListener( 'click', function ( e ) {
+			if ( e.target === popup || e.target.closest( '.carmelia-popup-close' ) ) {
+				popup.close();
+			}
+		} );
+		// Sekali per sesi tab; kuncinya URL gambar, jadi gambar baru dari admin tampil lagi.
+		var seen = '';
+		var src = popup.querySelector( 'img' ).src;
+		try {
+			seen = sessionStorage.getItem( 'carmelia_popup' );
+			sessionStorage.setItem( 'carmelia_popup', src );
+		} catch ( err ) {} // storage diblokir: tampilkan saja.
+		if ( seen !== src ) {
+			popup.showModal();
+		}
+	}
+
 	// Prayer form: block double-submits, and drop ?prayer_sent so a shared/bookmarked URL doesn't re-toast.
 	var prayerForm = document.querySelector( '.prayer-form' );
 	if ( prayerForm ) {

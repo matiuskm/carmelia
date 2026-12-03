@@ -244,6 +244,7 @@ function carmelia_primary_menu_fallback() {
  */
 require CARMELIA_DIR . '/inc/cpt-testimonial.php';
 require CARMELIA_DIR . '/inc/cpt-prayer-request.php';
+require CARMELIA_DIR . '/inc/popup.php';
 require CARMELIA_DIR . '/inc/cpt-retret.php';
 require CARMELIA_DIR . '/inc/view-counter.php';
 require CARMELIA_DIR . '/inc/customizer.php';

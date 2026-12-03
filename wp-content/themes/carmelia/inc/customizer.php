@@ -236,6 +236,55 @@ function carmelia_customize_register( $wp_customize ) {
 	) );
 
 	/**
+	 * Popup beranda.
+	 */
+	$wp_customize->add_section( 'carmelia_popup_section', array(
+		'title'    => __( 'Popup Beranda', 'carmelia' ),
+		'priority' => 33,
+	) );
+
+	$wp_customize->add_setting( 'carmelia_popup_enabled', array(
+		'default'           => false,
+		'sanitize_callback' => 'rest_sanitize_boolean',
+	) );
+	$wp_customize->add_control( 'carmelia_popup_enabled', array(
+		'label'   => __( 'Aktifkan popup', 'carmelia' ),
+		'section' => 'carmelia_popup_section',
+		'type'    => 'checkbox',
+	) );
+
+	$wp_customize->add_setting( 'carmelia_popup_image', array( 'sanitize_callback' => 'esc_url_raw' ) );
+	$wp_customize->add_control( new WP_Customize_Image_Control( $wp_customize, 'carmelia_popup_image', array(
+		'label'   => __( 'Gambar popup', 'carmelia' ),
+		'section' => 'carmelia_popup_section',
+	) ) );
+
+	$wp_customize->add_setting( 'carmelia_popup_link', array( 'sanitize_callback' => 'esc_url_raw' ) );
+	$wp_customize->add_control( 'carmelia_popup_link', array(
+		'label'       => __( 'Link tujuan saat gambar diklik', 'carmelia' ),
+		'description' => __( 'Kosongkan jika gambar tidak perlu bisa diklik.', 'carmelia' ),
+		'section'     => 'carmelia_popup_section',
+		'type'        => 'url',
+	) );
+
+	foreach ( array(
+		'start' => __( 'Mulai tampil (tanggal)', 'carmelia' ),
+		'end'   => __( 'Berhenti tampil (tanggal, termasuk hari itu)', 'carmelia' ),
+	) as $key => $label ) {
+		$wp_customize->add_setting( "carmelia_popup_{$key}", array(
+			'sanitize_callback' => function ( $v ) {
+				return preg_match( '/^\d{4}-\d{2}-\d{2}$/', (string) $v ) ? $v : '';
+			},
+		) );
+		$wp_customize->add_control( "carmelia_popup_{$key}", array(
+			'label'       => $label,
+			'description' => __( 'Kosongkan = tanpa batas.', 'carmelia' ),
+			'section'     => 'carmelia_popup_section',
+			'type'        => 'date',
+		) );
+	}
+
+	/**
 	 * Promo cards (Daily Reflections / Teaching Videos / Prayer Requests).
 	 */
 	$wp_customize->add_section( 'carmelia_promo_section', array(
